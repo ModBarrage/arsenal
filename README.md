@@ -1,17 +1,37 @@
 # arsenal
 
-General Rust libraries used by ModBarrage's mods and tools, among them
-[Disgaea PC Mods](https://github.com/ModBarrage/disgaea-pc-mods). Each crate
-uses the Rust standard library alone: no crate here depends on anything
-outside this repository, and none has `unsafe` code (each forbids it).
+Three Rust libraries that
+[Disgaea PC Mods](https://github.com/ModBarrage/disgaea-pc-mods) is built
+on. Each uses only the Rust standard library, and each forbids `unsafe`
+code.
 
-| Crate | What it is |
-| --- | --- |
-| `charset` | Text encodings: WHATWG Encoding Standard label lookup, Windows-1252, byte-order-mark detection, UTF-16 decoding, and Shift_JIS (CP932) decoding and encoding |
-| `json` | Strict UTF-8 JSON (RFC 8259) that keeps each number's literal text |
-| `sha256` | SHA-256 and HMAC-SHA256 |
+- **`charset`**: text encodings. It decodes and encodes Shift_JIS (Windows
+  code page 932), decodes Windows-1252 and UTF-16, and detects a byte order
+  mark. It also turns any WHATWG Encoding Standard label, such as `latin1`
+  or `sjis`, into its encoding's name, including encodings it cannot decode.
+- **`json`**: a strict JSON parser and writer (RFC 8259, UTF-8 only).
+  Numbers keep their exact text and are never converted to floating point.
+  It can also keep an object's key order, build only the top-level fields
+  you name, or check a document without allocating.
+- **`sha256`**: SHA-256, in one call or fed in pieces, and HMAC-SHA256.
 
-`rust-toolchain.toml` pins the Rust release they are built and tested with.
-To run their tests: `cargo test --locked --workspace`.
+## Use
+
+Add a crate to your `Cargo.toml` as a git dependency, pinned to a commit:
+
+```toml
+[dependencies]
+json = { git = "https://github.com/ModBarrage/arsenal", rev = "<commit>" }
+```
+
+## Test
+
+```
+cargo test --locked --workspace
+```
+
+`rust-toolchain.toml` pins Rust 1.99.0.
+
+## Licence
 
 MIT; see [LICENSE](LICENSE).
